@@ -8,6 +8,230 @@
   .wishlist-btn.wishlisted {
     color: red;
 }
+  .cz-item-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            column-gap: 28px;
+            row-gap: 55px;
+            margin-top:20px;
+        }
+
+        /* =========================================================
+           ITEM CARD
+        ========================================================= */
+
+        .cz-item-card {
+            display: block;
+            min-width: 0;
+        }
+
+        .cz-item-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #eee;
+        }
+
+        .cz-item-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s cubic-bezier(.2,.6,.2,1);
+        }
+
+        .cz-item-card:hover .cz-item-image {
+            transform: scale(1.045);
+        }
+
+        /* =========================================================
+           LIKE BUTTON
+        ========================================================= */
+
+        .cz-like-button {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 5;
+
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: none;
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, .96);
+            color: #222;
+
+            cursor: pointer;
+
+            box-shadow: 0 2px 12px rgba(0,0,0,.12);
+
+            transition:
+                transform .2s ease,
+                background .2s ease,
+                color .2s ease;
+        }
+
+        .cz-like-button:hover {
+            transform: scale(1.08);
+        }
+
+        .cz-like-button svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 1.8;
+        }
+
+        .cz-like-button.is-liked {
+            background: #fff;
+            color: var(--cz-red);
+        }
+
+        .cz-like-button.is-liked svg {
+            fill: var(--cz-red);
+            stroke: var(--cz-red);
+        }
+
+        /* =========================================================
+           ITEM CONTENT
+        ========================================================= */
+
+        .cz-item-content {
+            padding-top: 18px;
+        }
+
+        .cz-item-name {
+            margin: 0 0 7px;
+            color: var(--cz-black);
+            font-family: "Playfair Display", serif;
+            font-size: 23px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        .cz-item-card:hover .cz-item-name {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+        }
+
+        .cz-restaurant-name {
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .cz-restaurant-address {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .cz-location-icon {
+            flex: 0 0 auto;
+            margin-top: 2px;
+        }
+
+        .cz-location-icon svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* =========================================================
+           OPTIONAL ITEM META
+        ========================================================= */
+
+        .cz-item-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .cz-item-meta-divider {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #aaa;
+        }
+
+          @media (max-width: 991px) {
+
+            .cz-item-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 24px;
+                row-gap: 45px;
+            }
+
+            .cz-nav {
+                gap: 18px;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .cz-navbar {
+                height: auto;
+                padding: 18px 0;
+            }
+
+            .cz-navbar-inner {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .cz-nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .cz-page {
+                padding: 42px 0 65px;
+            }
+
+            .cz-page-title {
+                font-size: 42px;
+            }
+
+            .cz-toolbar {
+                padding: 16px 0;
+            }
+
+            .cz-filter-row > div {
+                margin-bottom: 10px;
+            }
+
+            .cz-results-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .cz-item-grid {
+                grid-template-columns: 1fr;
+                row-gap: 42px;
+            }
+
+            .cz-item-name {
+                font-size: 22px;
+            }
+
+        }
+
 {% endblock %}
 {% block body %}
 {% set visibleCount = 3 %}
@@ -137,7 +361,100 @@
     </button>
   </div>
 </div>
-<section class="container my-5">
+
+
+
+{# NEW Items list start #}
+<div class="container">
+<div class="cz-item-grid">
+{% for item in items %}
+
+            <!-- ITEM 1 -->
+
+            <article class="cz-item-card">
+
+                <div class="cz-item-image-wrapper">
+
+                    {% set itemPhoto = item.itemPhotos|first %}
+				{% if itemPhoto %}
+
+					<img src="{{ itemPhoto.image.getThumbnail('restaurant-photos') }}" alt="{{ item.restaurant.name }}">
+					<p class="small fst-italic text-center mt-2">
+						Blah blah
+					</p>
+
+            {% else %}
+           {% set placeholderIds = [184,185,186,187,188] %}
+
+          {% set imageIndex = item.id % placeholderIds|length %}
+          {% set placeholder = pimcore_asset(placeholderIds[imageIndex]) %}
+          
+        
+          <img class="cz-item-image" src="{{ placeholder.thumbnail('restaurant-photos')  }}" alt="{{ item.itemName }}">
+				{% endif %}
+
+                    <button
+                        type="button"
+                        class="cz-like-button like-btn {{ item.restaurant.id in likedIds ? 'is-liked' : '' }}"
+                        aria-label="Like Momos"                      
+                        data-restaurant-id="{{ item.restaurant.id }}"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"
+                            />
+                        </svg>
+                    </button>
+
+                </div>
+
+                <div class="cz-item-content">
+
+                    <h3 class="cz-item-name">
+                        <a style="color: rgb(28, 30, 33); text-decoration: none;" href="/{{city.continent.slug}}/{{ city.slug }}/review/{{ item.restaurant.slug }}/{{item.slug}}">
+						{{ item.itemName }}
+					</a>
+                    </h3>
+
+                    <div class="cz-restaurant-name">
+                       {{ item.restaurant.name }}
+                    </div>
+
+                    <div class="cz-restaurant-address">
+
+                        <span class="cz-location-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                            >
+                                <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="2.5"/>
+                            </svg>
+                        </span>
+
+                        <span>
+                            {{ item.restaurant.address }}
+                        </span>
+
+                    </div>
+                    {% for tag in item.tags %}
+                        <a href="{{ path('tag_restaurants', { slug: tag.slug }) }}"><span class="badge bg-success-subtle text-success">{{ tag.tagName }}</span></a>
+                    {% endfor %}
+
+                </div>
+
+            </article>
+            {% endfor %}
+        </div>
+</div>
+{# NEW Items list ends #}
+{# <section class="container my-5">
 {% for item in items %}
   <article class="restaurant-card bg-white rounded shadow-sm overflow-hidden mb-4">
     <div class="row g-0">
@@ -194,7 +511,7 @@
 						{% endif %}
 
         <div class="d-flex align-items-center gap-3">
-          <a href="/{{city.continent.slug}}/{{ city.slug }}/review/{{ item.restaurant.slug }}/{{item.slug}}"" class="text-danger fw-semibold">Read more →</a>
+          <a href="/{{city.continent.slug}}/{{ city.slug }}/review/{{ item.restaurant.slug }}/{{item.slug}}" class="text-danger fw-semibold">Read more →</a>
          <span class="text-danger fs-5">
 						<button
 							class="btn btn-sm btn-outline-secondary like-btn {{ item.restaurant.id in likedIds ? 'liked' : '' }}"
@@ -205,8 +522,7 @@
 						</span>							
 						</button>
 					</span> 
-
-          {# Code for wish list #}
+          
           <span class="text-danger fs-5">
 						<button class="btn btn-sm btn-outline-secondary wishlist-btn {{ item.restaurant.id in wishlistIds ? 'wishlisted' : '' }} " data-restaurant-id="{{ item.restaurant.id }}">
 						<span class="wishlist-text">
@@ -216,13 +532,13 @@
 					</span>
 		 
 		 
-		  {# <button class="btn btn-sm btn-outline-secondary">♡ Like</button> #}
+		  
         </div>
       </div>
     </div>
   </article>
 {% endfor %}
-</section>
+</section> #}
 
 
 
@@ -275,12 +591,12 @@ document.addEventListener('click', async function (e) {
         const data = await response.json();
 
         if (data.liked) {
-            btn.classList.add('liked');
-            btn.querySelector('.like-text').innerText = '❤️ Liked';
+            btn.classList.add('is-liked');
+            //btn.querySelector('.like-text').innerText = '❤️ Liked';
 			showToast('Restaurant liked ❤️', 'success');
         } else {
-            btn.classList.remove('liked');
-            btn.querySelector('.like-text').innerText = '🤍 Like';
+            btn.classList.remove('is-liked');
+            //btn.querySelector('.like-text').innerText = '🤍 Like';
 			showToast('Like removed 💔', 'info');
         }
 

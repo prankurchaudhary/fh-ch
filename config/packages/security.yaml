@@ -66,7 +66,7 @@ security:
             logout:
                 path: /fe_logout
                 target: /
-                invalidate_session: true
+                invalidate_session: false
             lazy: true
             form_login:
                 login_path: frontend_login

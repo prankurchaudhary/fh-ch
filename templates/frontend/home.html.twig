@@ -39,8 +39,9 @@
                                    class="city-tile">
                                     
                                     {% if city.cityPhoto %}
-                                        <img src="{{ city.cityPhoto.getThumbnail('city-corousal') }}"
+                                        <img src="{{ city.cityPhoto.getThumbnail('city-corousal').getPath() }}"
                                              alt="{{ city.name }}">
+                                             {{ dump(city.cityPhoto.getThumbnail('city-corousal')) }}
                                     {% else %}
 
                                         <img src="{{ placeholder.thumbnail('city-corousal') }}" alt="{{ city.name }}">

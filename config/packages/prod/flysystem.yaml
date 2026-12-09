@@ -1,0 +1,66 @@
+services:
+    assets_s3:
+        class: 'Aws\S3\S3Client'
+        arguments:
+            -
+                region: '%env(CHOWZTER_S3_REGION)%'
+                version: 'latest'
+                credentials:
+                    key: '%env(S3_STORAGE_KEY)%'
+                    secret: '%env(S3_STORAGE_SECRET)%'
+
+flysystem:
+    storages:
+        pimcore.asset.storage:
+            adapter: 'aws'
+            visibility: private
+            options:
+                client: 'assets_s3'
+                bucket: '%env(CHOWZTER_S3_BUCKET)%'
+                prefix: 'assets'
+
+        pimcore.thumbnail.storage:
+            adapter: 'aws'
+            visibility: private
+            options:
+                client: 'assets_s3'
+                bucket: '%env(CHOWZTER_S3_BUCKET)%'
+                prefix: 'thumbnails'
+
+        pimcore.asset_cache.storage:
+            adapter: 'aws'
+            visibility: private
+            options:
+                client: 'assets_s3'
+                bucket: '%env(CHOWZTER_S3_BUCKET)%'
+                prefix: 'asset-cache'
+        # FOR INITIAL MIGRATION
+        # pimcore.asset.storage.source:
+        #     adapter: 'local'
+        #     visibility: private
+        #     directory_visibility: public
+        #     options:
+        #         directory: '%kernel.project_dir%/public/var/assets'
+
+        # pimcore.asset.storage.target:
+        #     adapter: 'aws'
+        #     visibility: private
+        #     options:
+        #         client: 'assets_s3'
+        #         bucket: '%env(CHOWZTER_S3_BUCKET)%'
+        #         prefix: 'assets'
+
+        # pimcore.thumbnail.storage.source:
+        #     adapter: 'local'
+        #     visibility: private
+        #     directory_visibility: public
+        #     options:
+        #         directory: '%kernel.project_dir%/public/var/tmp/thumbnails'
+
+        # pimcore.thumbnail.storage.target:
+        #     adapter: 'aws'
+        #     visibility: private
+        #     options:
+        #         client: 'assets_s3'
+        #         bucket: '%env(CHOWZTER_S3_BUCKET)%'
+        #         prefix: 'thumbnails'

@@ -1,0 +1,34 @@
+pimcore_admin:
+  security_firewall:
+      pattern: '^/admin(/.*)?$'
+      user_checker: Pimcore\Security\User\UserChecker
+      provider: pimcore_admin
+
+      login_throttling:
+          max_attempts: 3
+          interval: '5 minutes'
+
+      logout:
+          path: pimcore_admin_logout
+          target: pimcore_admin_login
+          invalidate_session: false
+
+      form_login:
+          default_target_path: pimcore_admin_index
+          always_use_default_target_path: true
+          login_path: pimcore_admin_login
+          check_path: pimcore_admin_login_check
+          username_parameter: username
+          password_parameter: password
+
+      custom_authenticators:
+          - Pimcore\Bundle\AdminBundle\Security\Authenticator\AdminTokenAuthenticator
+
+      two_factor:
+          auth_form_path: /admin/login/2fa
+          check_path: /admin/login/2fa-verify
+          default_target_path: /admin
+          always_use_default_target_path: false
+          auth_code_parameter_name: _auth_code
+          trusted_parameter_name: _trusted
+          multi_factor: false

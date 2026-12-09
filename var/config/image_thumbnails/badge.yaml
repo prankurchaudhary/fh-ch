@@ -22,6 +22,6 @@ pimcore:
                         preserveMetaData: false
                         rasterizeSVG: false
                         downloadable: false
-                        modificationDate: 1767808900
+                        modificationDate: 1792413135
                         creationDate: 1767808839
                         preserveAnimation: false

@@ -14,15 +14,719 @@
     padding: 0.3em 0;
 }
 
+.breadcrumb {
+      font-size: 13px;
+      color: var(--chowzter-muted);
+      margin-bottom: 22px;
+    }
+
+    .breadcrumb a { text-decoration:none; color: var(--chowzter-muted); }
+    .breadcrumb a:hover { color: var(--chowzter-red); }
+
+	.item-title {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin: 7px 0 10px;
+    }
+
+    .item-subtitle {
+      color: var(--chowzter-muted);
+      font-size: 16px;
+      max-width: 720px;
+    }
+ .gallery-main {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      {# background: #f5f5f5; #}
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    
+    .image-credit {
+      font-size: 11px;
+      color: var(--chowzter-muted);
+      margin-top: 9px;
+    }
+
+    .image-credit i { margin-right: 4px; }
+
+    .section-card {
+      border: 1px solid var(--chowzter-border);
+      border-radius: 15px;
+      padding: 24px;
+      background: #fff;
+      box-shadow: 0 5px 20px rgba(30, 40, 50, .035);
+    }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.4px;
+      margin-bottom: 17px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-weight: 800;
+      color: var(--chowzter-muted);
+      margin-bottom: 7px;
+    }
+
+    .body-copy {
+      color: #525b63;
+      line-height: 1.85;
+    }
+
+    .expert-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .expert-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #eee;
+    }
+
+    .expert-name {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .expert-role {
+      color: var(--chowzter-muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .expert-quote {
+      border-left: 3px solid var(--chowzter-red);
+      padding-left: 14px;
+      color: #515961;
+      font-style: italic;
+      margin-top: 12px;
+    }
+
+    .promo-card {
+      border-radius: 15px;
+      overflow: hidden;
+      background: #282c30;
+      color: #fff;
+    }
+
+    .promo-card .promo-content { padding: 26px; }
+
+    .promo-card .promo-label {
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ffb6bb;
+      font-weight: 800;
+    }
+
+    .promo-card h3 {
+      font-size: 23px;
+      line-height: 1.25;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .promo-card p {
+      color: #d5d8da;
+      font-size: 14px;
+    }
+
+    .promo-image {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .promo-link {
+      display: inline-block;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--chowzter-red);
+      padding-bottom: 3px;
+      margin-top: 5px;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #171717;
+      border: 0;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .restaurant-name {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .restaurant-photo {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 17px;
+      background: #f3f3f3;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .detail-icon {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--chowzter-soft);
+      color: var(--chowzter-red-dark);
+      border-radius: 9px;
+      font-size: 16px;
+    }
+
+    .detail-label {
+      color: var(--chowzter-muted);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .detail-value {
+      font-size: 13px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 190px;
+      border: 0;
+      border-radius: 10px;
+      background: #f2f3f4;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f0f1f2;
+      font-size: 13px;
+    }
+
+    .hours-row:last-child { border-bottom: 0; }
+
+    .hours-day { color: #626a72; }
+    .hours-time { font-weight: 700; text-align: right; }
+
+    .today {
+      color: var(--chowzter-green);
+    }
+
+    .restaurant-website {
+      display: block;
+      text-align: center;
+      border: 1px solid var(--chowzter-border);
+      border-radius: 9px;
+      padding: 11px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--chowzter-ink);
+      margin-top: 15px;
+    }
+
+    .restaurant-website:hover {
+      border-color: var(--chowzter-red);
+      color: var(--chowzter-red-dark);
+    }
+
+    .footer {
+      background: #222629;
+      color: #d4d8db;
+      padding: 44px 0 22px;
+    }
+
+    .footer-heading {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 13px;
+    }
+
+    .footer a {
+      color: #c4c9cc;
+      font-size: 13px;
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .footer a:hover { color: #fff; }
+
+    .footer-bottom {
+      border-top: 1px solid #3a3f42;
+      margin-top: 32px;
+      padding-top: 18px;
+      font-size: 12px;
+      color: #aeb4b8;
+    }
+
+    @media (max-width: 991.98px) {
+      .page-wrap { padding: 24px 18px 48px; }
+      .search-box { max-width: 100%; }
+      .navbar { padding: 15px 0; }
+    }
+
+    @media (max-width: 575.98px) {
+      .page-wrap { padding: 20px 15px 40px; }
+      .item-title { font-size: 33px; }
+      .section-card { padding: 19px; }
+      .gallery-main { aspect-ratio: 1 / 1; }
+      .expert-avatar { width: 62px; height: 62px; }
+      .promo-card h3 { font-size: 21px; }
+    }
+    
+
+
 {% endblock %}
 {% block body %}
 
- {% set originBadge = pimcore_asset(244) %}
-  {% set expertPick = pimcore_asset(243) %}
-   {% set awardedBadge = pimcore_asset(242) %}
+ {% set originBadge = pimcore_asset(202) %}
+  {% set expertPick = pimcore_asset(201) %}
+   {% set awardedBadge = pimcore_asset(203) %}
+   {% set badgeClasses = [
+			'bg-danger-subtle text-danger',
+			'bg-warning-subtle text-dark',
+			'bg-success-subtle text-success',
+			'bg-info-subtle text-info',
+			'bg-primary-subtle text-primary',
+			'bg-secondary-subtle text-dark'
+		] %}
+  {% set placeholderIds = [184,185,186,187,188] %}
+
+						{% set imageIndex = restaurant.id % placeholderIds|length %}
+						{% set placeholder = pimcore_asset(placeholderIds[imageIndex]) %}
+{# NEW DESIGN STARTS #}
+<section class="container my-3">
+	<!-- ================= BREADCRUMB ================= -->
+  <nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ path('browse_cities') }}">Cities</a></li>
+      <li class="breadcrumb-item"><a href="{{ path('city_page', { continentSlug:restaurant.city.continent.slug, citySlug: restaurant.city.slug }) }}">{{ item.restaurant.city.name }}</a></li>
+      <li class="breadcrumb-item"><a href="{{ path('category_restaurants', {slug:item.getCategory().slug} )}}">{{item.getCategory().categoryName }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ item.itemName}}</li>
+    </ol>
+  </nav>
+  <section class="mb-4">
+       <div class="d-flex flex-column flex-lg-row
+                justify-content-between align-items-lg-start gap-3">
+      <div>
+        <h1 class="item-title">{{ item.itemName}}</h1>
+        <p class="item-subtitle mb-3">
+          {{ item.restaurant.name}}
+        </p>
+
+        
+        <div aria-label="Item category and tags">
+          {% for tag in item.tags %}
+				{% set badgeClass = random(badgeClasses) %}
+
+				<a href="{{ path('tag_restaurants', { slug: tag.slug }) }}"><span class="badge bg-success-subtle text-success">{{ tag.tagName }}</span></a>
+			{% endfor %}
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 flex-shrink-0">
+        <button type="button" class="btn btn-light border rounded-pill px-3"
+                aria-label="Share this item"
+                onclick="shareItem()">
+          <i class="bi bi-share me-1"></i> Share
+        </button>
+        <a href="/login" class="btn btn-light border rounded-pill px-3">
+          <i class="bi bi-heart me-1"></i> Save
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN TWO-COLUMN LAYOUT ================= -->
+  <div class="row g-4">
+
+    <!-- ========== LEFT: ITEM CONTENT ========== -->
+    <div class="col-lg-8">
+
+      <!-- IMAGE GALLERY -->
+	 
+      <section class="mb-4" aria-label="Food image gallery">
+        <div class="gallery-main">
+			 {% if item.itemPhotos is not empty %}
+		<div
+						id="restaurantPhotoCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+
+						<!-- Indicators -->
+						<div class="carousel-indicators">
+							{% for image in item.itemPhotos %}
+								<button type="button" data-bs-target="#restaurantPhotoCarousel" data-bs-slide-to="{{ loop.index0 }}" class="{% if loop.first %}active{% endif %}" aria-current="{% if loop.first %}true{% endif %}" aria-label="Slide {{ loop.index }}"></button>
+							{% endfor %}
+						</div>
+
+						<!-- Slides -->
+						<div class="carousel-inner rounded">
+
+							{% for image in item.itemPhotos %}
+								<div class="image-wrapper carousel-item {% if loop.first %}active{% endif %}">
+									<img src="{{ image.getThumbnail('restaurant-photos-full') }}" class="d-block w-100" alt="{{ restaurant.name }}">
+								</div>
+							{% endfor %}
+
+						</div>
+
+						<!-- Controls -->
+						<button class="carousel-control-prev" type="button" data-bs-target="#restaurantPhotoCarousel" data-bs-slide="prev">
+							<span class="carousel-control-prev-icon"></span>
+						</button>
+
+						<button class="carousel-control-next" type="button" data-bs-target="#restaurantPhotoCarousel" data-bs-slide="next">
+							<span class="carousel-control-next-icon"></span>
+						</button>
+
+					</div>
+					{% else %}
+
+					<img src="{{ placeholder.thumbnail('restaurant-photos-full')  }}" class="d-block w-100" alt="{{ restaurant.name }}">
+
+					{% endif %}
+        </div>
+
+       
+
+        <div class="image-credit">
+          <i class="bi bi-camera"></i>
+          Image courtesy: Replace with the actual photographer or image source.
+        </div>
+
+		{% if restaurant.essentialEats %}	
+				<div class="showcase usefulLinks">
+					{% for badges in restaurant.essentialEats %}
+					<img src="{{ awardedBadge.getThumbnail('badge') }}" />
+					<span data-toggle="tooltip" data-placement="top" class="badge_desc" data-options="show_on:large" title="" data-original-title="This dish was invented or popularised here.">
+						<img style="height: 20px; padding-right:20px; " src="
+						{% if badges.essentialType.data == 'Awarded' %}
+						{{ awardedBadge.getThumbnail('badge') }}" title="Awarded"	
+						{% elseif badges.essentialType.data =='Recommended' %}		
+						 {{ expertPick.getThumbnail('badge') }}" title="{{expertPick.getMetadata('title')}}"	
+						{% elseif badges.essentialType.data =='Origin' %}		
+						 {{ originBadge.getThumbnail('badge') }}" title="{{originBadge.getMetadata('title')}}"				
+						{% endif %}
+						>
+						
+					</span>
+					
+					{% endfor %}
+				</div>
+				{% endif %}
+      </section>
+	  
+
+
+      <!-- ITEM DESCRIPTION -->
+      <section class="section-card mb-4">
+        <div class="section-kicker">The experience</div>
+        <h2 class="section-title">Why you should try it</h2>
+
+        <div class="body-copy">
+        {{ item.description|raw }}
+        </div>
+      </section>
+
+
+      <!-- EXPERT RECOMMENDATION -->
+	  <!-- EXPERT -->
+				{% if item.expert %}
+				
+				
+				
+      <section class="section-card mb-4">
+        <div class="section-kicker">Curated by Chowzter</div>
+        <h2 class="section-title">The expert recommendation</h2>
+
+        <div class="expert-card">
+          <img class="expert-avatar"
+               src="{{ item.expert.avatar.getThumbnail('expert-profile') }}"
+               alt="Expert portrait">
+
+          <div class="flex-grow-1">
+            <div class="expert-name">{{ item.expert.handle }}</div>
+            <div class="expert-role">
+              Food expert · {{ item.expert.city.name }}
+            </div>
+            <p class="body-copy mb-0">
+              Replace this text with the expert's recommendation,
+              personal tasting note, or reason for selecting this item.
+            </p>
+          </div>
+        </div>
+
+        <blockquote class="expert-quote mb-0">
+          “Add a memorable quote from the expert about this dish or
+          the restaurant.”
+        </blockquote>
+
+        <a href="/experts" class="btn btn-outline-secondary rounded-pill
+                                  btn-sm mt-3 px-3">
+          Discover our experts <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </section>
+	  {% endif %}
+
+	  {% if item.videoUrl and item.videoUrl != 'NULL' %}
+      <!-- YOUTUBE VIDEO -->
+      <section class="mb-4">
+        <div class="section-kicker">Watch and discover</div>
+        <h2 class="section-title">See the experience</h2>
+
+        <!-- Replace VIDEO_ID with the actual YouTube video ID.
+             Render this section only when videoUrl exists. -->
+        <div class="ratio ratio-16x9 rounded-4 overflow-hidden bg-dark">
+          <iframe
+            src="https://www.youtube.com/embed/{{ item.videoUrl|youtube_id }}"
+            title="Chowzter food experience video - {{ item.itemName }}"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media;
+                   gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <p class="small text-secondary mt-2 mb-0">
+          Discover the dish, its preparation, and the story behind it.
+        </p>
+      </section>
+	  {% endif %}
+
+
+      {# <!-- EXPERT BOOK / CONTENT PROMOTION -->
+      <section class="promo-card mb-4">
+        <div class="row g-0 align-items-stretch">
+          <div class="col-md-5">
+            <img class="promo-image h-100"
+                 style="min-height:260px"
+                 src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=700&q=80"
+                 alt="Books and editorial content">
+          </div>
+
+          <div class="col-md-7">
+            <div class="promo-content">
+              <div class="promo-label">From our food experts</div>
+              <h3>Discover more through the eyes of an expert</h3>
+              <p>
+                Explore the expert's book, food guide, latest article,
+                or curated culinary recommendations.
+              </p>
+              <a class="promo-link"
+                 href="/experts">
+                Explore expert content
+                <i class="bi bi-arrow-up-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section> #}
+
+    </div>
+
+
+    <!-- ========== RIGHT: RESTAURANT SIDEBAR ========== -->
+    <aside class="col-lg-4">
+
+      <div class="section-card mb-4">
+        <div class="section-kicker">Visit this place</div>
+
+        <h2 class="restaurant-name mb-1">{{ item.restaurant.name }}</h2>
+        {# <p class="small text-secondary mb-3">
+          Artisan bakery · Paris, France
+        </p> #}
+
+        <img class="restaurant-photo"
+             src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
+             alt="Restaurant interior">
+
+        <!-- Replace coordinates with restaurant coordinates -->
+		{% if restaurant.location %}
+
+							
+						
+        <div class="mb-3">
+          <iframe width="100%" src="https://www.google.com/maps?q={{ restaurant.location.latitude }},{{ restaurant.location.longitude }}&hl=en&z=16&output=embed" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+        </div>
+		{% endif %}
+
+        <div class="detail-row">
+          <div class="detail-icon">
+            <i class="bi bi-geo-alt"></i>
+          </div>
+          <div>
+            <div class="detail-label">Address</div>
+            <div class="detail-value">
+              {{ item.restaurant.address }}
+            </div>
+            <a class="small" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/search/?api=1&query=34+Rue+Yves+Toudic+Paris">
+              Get directions <i class="bi bi-arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-icon">
+            <i class="bi bi-telephone"></i>
+          </div>
+		  {% if restaurant.phone %}
+          <div>
+            <div class="detail-label">Phone</div>
+            <div class="detail-value">
+              <a href="tel:+33142404452">{{ item.restaurant.phone }}</a>
+            </div>
+          </div>
+		  {% endif %}
+        </div>
+
+        <div class="detail-row mb-0">
+          <div class="detail-icon">
+            <i class="bi bi-globe2"></i>
+          </div>
+		  {% if restaurant.website %}
+          <div>
+            <div class="detail-label">Restaurant website</div>
+            <div class="detail-value">
+              <a href="{{ item.restaurant.website }}"
+                 target="_blank" rel="noopener">
+                Visit official website
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+		  {% endif %}
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Du+Pain+et+des+Idees+Paris"
+           target="_blank" rel="noopener"
+           class="restaurant-website">
+          <i class="bi bi-map me-2"></i>View on Google Maps
+        </a>
+      </div>
+
+
+      <!-- OPENING HOURS -->
+      <section class="section-card mb-4">
+        <h2 class="section-title">
+          <i class="bi bi-clock me-2 text-danger"></i>
+          Opening hours
+        </h2>
+
+        <!-- Demo hours only: replace with verified restaurant hours -->
+        <div class="hours-row">
+          <span class="hours-day">Monday</span>
+          <span class="hours-time">Closed</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Tuesday</span>
+          <span class="hours-time">7:00 AM – 7:30 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Wednesday</span>
+          <span class="hours-time">7:00 AM – 7:30 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Thursday</span>
+          <span class="hours-time">7:00 AM – 7:30 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Friday</span>
+          <span class="hours-time">7:00 AM – 7:30 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Saturday</span>
+          <span class="hours-time">7:00 AM – 7:30 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Sunday</span>
+          <span class="hours-time">Closed</span>
+        </div>
+
+        <p class="small text-secondary mt-3 mb-0">
+          <i class="bi bi-info-circle me-1"></i>
+          Hours may change on holidays. Please confirm before visiting.
+        </p>
+      </section>
+
+
+      <!-- RELATED DISCOVERY -->
+      <section class="section-card">
+        <div class="section-kicker">Keep exploring</div>
+        <h2 class="section-title">More to discover</h2>
+
+        <a href="/cities/paris" class="d-flex align-items-center
+                                       justify-content-between py-2">
+          <span><i class="bi bi-buildings me-2"></i>Explore Paris</span>
+          <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <hr class="my-2">
+
+        <a href="/categories/bakery" class="d-flex align-items-center
+                                           justify-content-between py-2">
+          <span><i class="bi bi-cup-hot me-2"></i>Discover bakeries</span>
+          <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <hr class="my-2">
+
+        <a href="/experts" class="d-flex align-items-center
+                                  justify-content-between py-2">
+          <span><i class="bi bi-person-check me-2"></i>Meet the experts</span>
+          <i class="bi bi-arrow-right"></i>
+        </a>
+      </section>
+
+    </aside>
+  </div>
+</section>
+
+
+{# NEW DESIGN ENDS #}
 	<section
 		class="container my-3">
-		<!-- Breadcrumb -->
+		{# <!-- Breadcrumb -->
 		<nav class="mb-1 text-muted">
 			<small class="text-muted"><a href="{{ path('city_page', { continentSlug:restaurant.city.continent.slug, citySlug: restaurant.city.slug }) }}" class="text-decoration-none black_link ">{{ restaurant.city.name }}</a></small>
 			<span class="mx-1">•</span>		
@@ -30,11 +734,11 @@
 					<small class="text-muted"><a href="{{ path('category_restaurants', {slug:item.getCategory().slug} )}}" class="text-decoration-none black_link">{{item.getCategory().categoryName }}</a></small>
 			{% endif %}
 
-		</nav>
+		</nav> #}
 		
 
 		<!-- Title -->
-		<h1 class="fw-bold mb-0">{{ restaurant.name }}</h1>
+		{# <h1 class="fw-bold mb-0">{{ restaurant.name }}</h1>
 		<p class="text-muted mb-2 dishName">{{ restaurant.dishName }}</p>
 		
 		{% if todaySchedule and not todaySchedule.isClosed.data %}
@@ -54,21 +758,14 @@
 							{% endif %}
 
 		<!-- Tags -->
-		{% set badgeClasses = [
-			'bg-danger-subtle text-danger',
-			'bg-warning-subtle text-dark',
-			'bg-success-subtle text-success',
-			'bg-info-subtle text-info',
-			'bg-primary-subtle text-primary',
-			'bg-secondary-subtle text-dark'
-		] %}
+		
 		<div class="mb-4">
 			{% for tag in item.tags %}
 				{% set badgeClass = random(badgeClasses) %}
 
 				<a href="{{ path('tag_restaurants', { slug: tag.slug }) }}"><span class="badge bg-success-subtle text-success">{{ tag.tagName }}</span></a>
 			{% endfor %}
-		</div>
+		</div> #}
 
 		<div
 			class="row">
@@ -76,142 +773,12 @@
 			<!-- LEFT CONTENT -->
 			<div class="col-lg-8">
 
-				{% if restaurant.restaurantPhotos is not empty %}
-					<div
-						id="restaurantPhotoCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
-
-						<!-- Indicators -->
-						<div class="carousel-indicators">
-							{% for image in restaurant.restaurantPhotos %}
-								<button type="button" data-bs-target="#restaurantPhotoCarousel" data-bs-slide-to="{{ loop.index0 }}" class="{% if loop.first %}active{% endif %}" aria-current="{% if loop.first %}true{% endif %}" aria-label="Slide {{ loop.index }}"></button>
-							{% endfor %}
-						</div>
-
-						<!-- Slides -->
-						<div class="carousel-inner rounded">
-
-							{% for image in restaurant.restaurantPhotos %}
-								<div class="image-wrapper carousel-item {% if loop.first %}active{% endif %}">
-									<img src="{{ image.getThumbnail('restaurant-photos-full') }}" class="d-block w-100" alt="{{ restaurant.name }}">
-								</div>
-							{% endfor %}
-
-						</div>
-
-						<!-- Controls -->
-						<button class="carousel-control-prev" type="button" data-bs-target="#restaurantPhotoCarousel" data-bs-slide="prev">
-							<span class="carousel-control-prev-icon"></span>
-						</button>
-
-						<button class="carousel-control-next" type="button" data-bs-target="#restaurantPhotoCarousel" data-bs-slide="next">
-							<span class="carousel-control-next-icon"></span>
-						</button>
-
-					</div>
-					{% else %}
-						   {% set placeholderIds = [184,185,186,187,188] %}
-
-						{% set imageIndex = restaurant.id % placeholderIds|length %}
-						{% set placeholder = pimcore_asset(placeholderIds[imageIndex]) %}
-						
-						<img src="{{ placeholder.thumbnail('restaurant-photos-full')  }}" class="d-block w-100" alt="{{ restaurant.name }}">
-				{% endif %}
-				{% if restaurant.essentialEats %}	
-				<div class="showcase usefulLinks">
-					{% for badges in restaurant.essentialEats %}
-					<span data-toggle="tooltip" data-placement="top" class="badge_desc" data-options="show_on:large" title="" data-original-title="This dish was invented or popularised here.">
-						<img style="height: 20px; padding-right:20px; " src="
-						{% if badges.essentialType.data == 'Awarded' %}
-						{{ awardedBadge.getThumbnail('badge') }}" title="{{awardedBadge.getMetadata('title')}}"	
-						{% elseif badges.essentialType.data =='Recommended' %}		
-						 {{ expertPick.getThumbnail('badge') }}" title="{{expertPick.getMetadata('title')}}"	
-						{% elseif badges.essentialType.data =='Origin' %}		
-						 {{ originBadge.getThumbnail('badge') }}" title="{{originBadge.getMetadata('title')}}"				
-						{% endif %}
-						>
-					</span>
-					
-					{% endfor %}
-				</div>
-				{% endif %}
-
-
-				<!-- Description -->
-				<div class="content mb-4 mt-2">
-					{{ item.description|raw }}
-				</div>
-
-				<!-- Video -->
-				{% if item.videoUrl and item.videoUrl != 'NULL' %}
-				<h5 class="fw-semibold mb-3">Watch the experience</h5>
-					<div class="ratio ratio-16x9 mb-4">
-						<iframe src="https://www.youtube.com/embed/{{ item.videoUrl|youtube_id }}" title="{{ item.itemName }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-					</div>
-				{% endif %}
-
-
-				<!-- Featured In -->
-				{# {% if restaurant.featuredImage %}
-												                <h6 class="fw-bold mt-4">Featured in</h6>
-												                <figure>
-												                    <img src="{{ restaurant.featuredImage.getThumbnail('featured') }}"
-												                         class="img-fluid rounded mb-1">
-												                    <figcaption class="small text-muted">
-												                        {{ restaurant.featuredTitle }}
-												                    </figcaption>
-												                </figure>
-												            {% endif %} #}
+				
 
 			</div>
 
 			<!-- RIGHT SIDEBAR -->
-			<div class="col-lg-4">
-				<!-- EXPERT -->
-				{% if restaurant.expert %}
-				
-				<div class="card p-3 mb-3 hover-lift shadow-sm">
-					<div class="d-flex align-items-center gap-3">
-					<img src="{{ restaurant.expert.avatar.getThumbnail('expert-profile') }}" class="rounded-circle expert-img">
-					<div>
-						<small class="text-muted">Recommended by</small>
-						<div class="fw-semibold"><a class="black_link_no_td" href="{{ path('expert_detail', { handle: restaurant.expert.handle }) }}">{{ restaurant.expert.handle }}</a></div>
-						<small class="text-muted">Contributor</small>
-					</div>
-					</div>
-				</div>
-				{% endif %}
-
-				<!-- Location -->
-				<div class="card mb-4  shadow-sm">
-					<div class="card-body address_phone">
-						<h6 class="fw-bold">Location</h6>
-						<p class="small mb-2">{{ restaurant.address }}</p>
-						{% if restaurant.phone %}
-
-							<p class="text-danger fw-semibold mb-2" style="font-size: 24px;">
-								<i class="bi bi-telephone"></i>
-								{{ restaurant.phone }}
-							</p>
-						{% endif %}
-						<!-- Map -->
-						{% if restaurant.location %}
-
-							<div class="ratio ratio-4x3 mb-2">
-								<iframe src="https://www.google.com/maps?q={{ restaurant.location.latitude }},{{ restaurant.location.longitude }}&hl=en&z=16&output=embed" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-
-							</div>
-						{% endif %}
-
-						{% if restaurant.website %}
-							<div style="margin-bottom: 20px; padding:10px;">
-								<a target="_blank" href="{{restaurant.website}}" class="LinkWithRedText">Visit Website</a>
-							</div>
-						{% endif %}
-
-					</div>
-
-				</div>
-
+			<div class="col-lg-4">			
 				
 				<!--NEW OPENING HOURS-->
                 {% if restaurant.openingHours %}
